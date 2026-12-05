@@ -3,6 +3,7 @@
 
 const STORAGE_KEY = 'workshop-todos';
 const THEME_KEY = 'workshop-theme';
+const FILTER_KEY = 'workshop-filter';
 
 // 取得畫面上會用到的元素
 const form = document.getElementById('todo-form');
@@ -175,6 +176,7 @@ function deleteTodo(id) {
 /** 切換篩選條件 */
 function setFilter(filter) {
   currentFilter = filter;
+  localStorage.setItem(FILTER_KEY, filter);
 
   filterButtons.forEach((button) => {
     const isActive = button.dataset.filter === filter;
@@ -227,4 +229,5 @@ themeToggle.addEventListener('click', () => {
 
 // 頁面載入時先套用主題並畫一次清單
 initTheme();
-render();
+const savedFilter = localStorage.getItem(FILTER_KEY);
+setFilter(['all', 'active', 'completed'].includes(savedFilter) ? savedFilter : 'all');
